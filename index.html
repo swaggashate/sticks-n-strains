@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sticks & Strains</title>
+        
+        <link rel="stylesheet" href="styles.css">
+        <script src="stick.js" defer></script>
+</head>
+<body>
+    <main>
+        <header class="title">
+            <h1>Sticks & Strains</h1>
+            <h2>Can you win?</h2>
+        </header>
+        <section class="box inst-box" id="instBox">
+            <p>Instructions: Each player starts with 12 sticks divided evenly into two containers. On your turn, you may transfer 1 or 2 sticks between your own containers once to adjust your balance. After transferring (or immediately if you skip transferring), you must take sticks from a single opponent container. The amount you may take depends on your Strain level (-2 - 2): The default strain level is 0. Taking 2 sticks increases Strain by 1, taking 1 stick decreases Strain by 1. At Strain = 2, you may only take 1; at Strain = -2, you may only take 2 (which resets Strain to 0). A player loses immediately if any of their containers reaches 0 sticks. The goal is to manage your containers and Strain to force your opponent into an unavoidable loss. You must have at least one stick in both containers, otherwise you LOSE!</p>
+            <button class="btn btn-primary" onclick="game()">Start Game</button>
+        </section>
+        <section class="gamebox-wrapper">
+            <div class="box game-box" id="gameBox">
+                <div class="cpu-hd">
+                    <h3>CPU</h3>
+                    <p class="strain-lvl" id="cpuStrain">Strain: 0</p>
+                </div>
+                <div class="cpu-area">
+                    <div class="cpu-left cpu-container">
+                        <button class="btn take-btn take-one" id="take1Left">Take 1</button>
+                        <button class="btn take-btn take-two" id="take2Left">Take 2</button>
+                        <div class="stick-container" id="cpuContainerLeft">
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                        </div>
+                    </div>
+                    <div class="cpu-right cpu-container">
+                        <button class="btn take-btn take-one" id="take1Right">Take 1</button>
+                        <button class="btn take-btn take-two" id="take2Right">Take 2</button>
+                        <div class="stick-container" id="cpuContainerRight">
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="statustxt">It's your turn.</p>
+                <div class="player-area">
+                    <div id="player-left">
+                        <div class="stick-container" id="playerContainerLeft">
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                        </div>
+                    </div>
+                    <div id="player-right">
+                        <div class="stick-container" id="playerContainerRight">
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                            <div class="stick"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="player-hd">
+                    <h3>You</h3>
+                    <p class="strain-lvl" id="playerStrain">Strain: 0</p>
+                </div>
+            </div>
+            <div class="transfer-btns">
+                <div class="transfer-left">
+                    <h4>Transfer Right</h4>
+                    <button class="btn transfer-btn" id="transfer1Left">Move 1</button>
+                    <button class="btn transfer-btn" id="transfer2Left">Move 2</button>
+                </div>
+                <button class="btn" id="skip">Skip Transfer</button>
+                <div class="transfer-right">
+                    <h4>Transfer Left</h4>
+                    <button class="btn transfer-btn" id="transfer1Right">Move 1</button>
+                    <button class="btn transfer-btn" id="transfer2Right">Move 2</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
